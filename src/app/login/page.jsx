@@ -30,7 +30,7 @@ export default function LoginPage() {
       const response = await api.post('/auth/login', credentials);
 
       const { token, message } = response.data;
-      console.log(response.data)
+      console.log(response.data);
 
       // ✅ Save token to localStorage
       localStorage.setItem('token', token);
@@ -56,18 +56,18 @@ export default function LoginPage() {
   };
 
   return (
-    <div className="min-h-screen flex">
+    <div className="min-h-screen flex flex-col sm:flex-row">
       {/* Left Side */}
-      <div className="w-1/2 bg-gradient-to-tr from-purple-500 to-pink-400 text-white p-10 flex flex-col justify-center">
-        <h1 className="text-4xl font-bold mb-4">Welcome Back</h1>
-        <p className="text-lg">Login to continue your journey with us!</p>
+      <div className="w-full md:w-1/2 bg-gradient-to-tr from-purple-500 to-pink-400 text-white p-10 flex flex-col justify-center">
+        <h1 className="text-4xl font-bold mb-4 text-center">Welcome Back</h1>
+        <p className="text-lg text-center">Login to continue your journey with us!</p>
       </div>
 
       {/* Right Side */}
-      <div className="w-1/2 bg-white flex items-center justify-center px-10">
+      <div className="w-full md:w-1/2 bg-white flex items-center justify-center px-10">
         <div className="w-full max-w-md">
           <div className="flex justify-center mb-6">
-            <button className="px-4 py-2 rounded-full font-semibold bg-gradient-to-r from-pink-400 to-purple-500 text-white">
+            <button className="px-4 py-2 mt-10 rounded-full font-semibold bg-gradient-to-r from-pink-400 to-purple-500 text-white">
               Super Admin
             </button>
           </div>
@@ -76,7 +76,9 @@ export default function LoginPage() {
 
           {/* Email */}
           <div className="mb-4 relative">
-            <span className="absolute left-3 top-3 text-gray-400"><FaEnvelope /></span>
+            <span className="absolute left-3 top-3 text-gray-400">
+              <FaEnvelope />
+            </span>
             <input
               type="email"
               name="email"
@@ -89,7 +91,9 @@ export default function LoginPage() {
 
           {/* Password */}
           <div className="mb-4 relative">
-            <span className="absolute left-3 top-3 text-gray-400"><FaLock /></span>
+            <span className="absolute left-3 top-3 text-gray-400">
+              <FaLock />
+            </span>
             <input
               type="password"
               name="password"
@@ -105,7 +109,9 @@ export default function LoginPage() {
             <input type="checkbox" className="mr-2" />
             <span>
               I agree to the{' '}
-              <a href="#" className="text-purple-500 hover:underline">terms and conditions</a>
+              <a href="#" className="text-purple-500 hover:underline">
+                terms and conditions
+              </a>
             </span>
           </div>
 
@@ -120,7 +126,9 @@ export default function LoginPage() {
           {/* Link to Signup */}
           <p className="text-center text-sm text-gray-600 mt-4">
             Don't have an account?{' '}
-            <Link href="/register" className="text-purple-500 font-semibold hover:underline">Signup</Link>
+            <Link href="/register" className="text-purple-500 font-semibold hover:underline">
+              Signup
+            </Link>
           </p>
         </div>
       </div>
